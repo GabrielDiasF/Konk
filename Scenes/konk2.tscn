@@ -310,6 +310,7 @@ _data = {
 [node name="Konk" type="Node3D" unique_id=1987750479 groups=["Main"]]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("1_qgby4")
+numero_fase_atual = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1303331872]
 environment = SubResource("Environment_gbvn6")
@@ -538,7 +539,7 @@ transform = Transform3D(-2.7027025, 3.5441673e-07, -1.181389e-07, -3.5441673e-07
 health = 5
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1514587343]
-transform = Transform3D(-2.2442924e-07, -2.1592236, 4.371139e-08, -1.1221458e-07, 9.438266e-08, 1, -2.5671701, 1.8876541e-07, -4.3711392e-08, 1.714516, -3.1596375, 19.605488)
+transform = Transform3D(-2.2442924e-07, -2.1592236, 4.371139e-08, -1.1221458e-07, 9.438266e-08, 1, -2.5671701, 1.8876541e-07, -4.3711392e-08, 1.57, -3.69, 19.605)
 texture = ExtResource("10_delgk")
 
 [connection signal="body_entered" from="World/AreaPassar" to="." method="_on_area_passar_body_entered"]

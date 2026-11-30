@@ -44,7 +44,7 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "Créditos"
 
-[node name="Sair_btn" type="Button" parent="." unique_id=1243989463]
+[node name="Fases_btn" type="Button" parent="." unique_id=1243989463]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -70,4 +70,4 @@ texture = ExtResource("2_rrt2p")
 [connection signal="pressed" from="Jogar_btn" to="." method="_on_jogar_btn_pressed"]
 [connection signal="pressed" from="Creditos_btn" to="." method="_on_creditos_btn_pressed"]
 [connection signal="pressed" from="Creditos_btn" to="." method="_on_jogar_btn_pressed"]
-[connection signal="pressed" from="Sair_btn" to="." method="_on_sair_btn_pressed"]
+[connection signal="pressed" from="Fases_btn" to="." method="_on_sair_btn_pressed"]

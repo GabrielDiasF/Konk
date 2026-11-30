@@ -42,7 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Tela inicial"
 
-[node name="btnSair" type="Button" parent="." unique_id=1491939756]
+[node name="btnFases" type="Button" parent="." unique_id=1491939756]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -55,7 +55,7 @@ offset_right = 196.0
 offset_bottom = 309.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Sair
+text = "Fases
 "
 
 [node name="Morte" type="Sprite2D" parent="." unique_id=690382885]
@@ -65,4 +65,4 @@ texture = ExtResource("2_8eew3")
 
 [connection signal="pressed" from="btnTA" to="." method="_on_btn_ta_pressed"]
 [connection signal="pressed" from="btnTelaInicial" to="." method="_on_btn_tela_inicial_pressed"]
-[connection signal="pressed" from="btnSair" to="." method="_on_btn_sair_pressed"]
+[connection signal="pressed" from="btnFases" to="." method="_on_btn_sair_pressed"]

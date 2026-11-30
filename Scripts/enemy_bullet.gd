@@ -15,16 +15,15 @@ func _on_body_entered(body: Node3D) -> void:
 	print("DEBUG: A bala encostou no corpo: ", body.name) 
 	
 	# Confirma se quem bateu foi o Player
-	if body.name == "Player": 
+	if body.name == "Player" or body.is_in_group("Player"): 
 		print("DEBUG: Bala do inimigo acertou o Player!")
 		
-		# Procura a cena principal
-		var main_node = get_tree().current_scene
-		
-		if main_node:
-			# MUDANÇA AQUI: Agora chama a função perde_vidas() que vimos no seu print
-			if main_node.has_method("perde_vidas"):
-				main_node.perde_vidas()
+		if body.has_method("take_damage"):
+			body.take_damage(damage)
+		else:
+			var main_node = get_tree().current_scene
+			if main_node and main_node.has_method("perde_vidas"):
+				main_node.perde_vidas(damage)
 		
 		# A bala destrói-se a si mesma
 		queue_free()

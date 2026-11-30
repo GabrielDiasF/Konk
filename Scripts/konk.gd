@@ -8,6 +8,15 @@ extends Node3D
 @onready var ui_node = $CanvasLayer/UI
 
 func _ready() -> void:
+	if numero_fase_atual <= 1:
+		GameProgress.resetar_integridade()
+	elif GameProgress.integridade_atual >= 0:
+		integrity = GameProgress.integridade_atual
+
+	var player := get_tree().get_first_node_in_group("Player")
+	if player and "health" in player:
+		lives = player.health
+
 	if ui_node and ui_node.has_method("atualizar_textos"):
 		ui_node.atualizar_textos(integrity, lives)
 
@@ -22,22 +31,25 @@ func perde_integridade() -> void:
 	if ui_node and ui_node.has_method("mostrar_feedback_acerto"):
 		ui_node.mostrar_feedback_acerto()
 
-func perde_vidas() -> void:
-	lives = lives - 1
+func perde_vidas(quantidade: int = 1) -> void:
+	var player := get_tree().get_first_node_in_group("Player")
+	if player and player.has_method("take_damage"):
+		player.take_damage(quantidade)
+		return
+
+	lives = max(0, lives - quantidade)
 	if ui_node and ui_node.has_method("atualizar_vidas"):
 		ui_node.atualizar_vidas(lives)
 	
 	if lives < 1:
 		get_tree().change_scene_to_file("res://Scenes/tela_morte.tscn")
-		return # Interrompe a função imediatamente para não executar o resto após mudar de cena
+		return
 	
-	var tree = get_tree()
-	if tree:
-		var player = tree.get_first_node_in_group("Player")
-		if player and player.has_method("tremer_cam"):
-			player.tremer_cam(0.1, 0.15)
+	if player and player.has_method("tremer_cam"):
+		player.tremer_cam(0.1, 0.15)
 
 func _on_area_passar_body_entered(body: Node3D) -> void:
 	if body.name == "Player" or body.is_in_group("Player"):
+		GameProgress.salvar_integridade(integrity)
 		GameProgress.concluir_fase(numero_fase_atual)
 		get_tree().change_scene_to_file(proxima_cena_path)

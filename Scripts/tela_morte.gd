@@ -10,4 +10,4 @@ func _on_btn_tela_inicial_pressed() -> void:
 
 
 func _on_btn_sair_pressed() -> void:
-	get_tree().quit()
+	get_tree().change_scene_to_file("res://Scenes/fases.tscn")

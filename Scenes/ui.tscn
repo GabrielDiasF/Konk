@@ -4,6 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://c351ymw8vf344" path="res://Images/1.png" id="2_2246s"]
 [ext_resource type="Texture2D" uid="uid://62paiu6fs68w" path="res://Images/2.png" id="3_q7pk6"]
 [ext_resource type="Texture2D" uid="uid://ceh28e1v7h4l5" path="res://Images/3.png" id="4_m78vo"]
+[ext_resource type="Texture2D" uid="uid://bi17o145hypnh" path="res://Images/PreenchimentoVida.jpg" id="5_g0wmg"]
+[ext_resource type="Texture2D" uid="uid://dpc1su0vfev2v" path="res://Images/8.png" id="5_mmixe"]
+[ext_resource type="Texture2D" uid="uid://c7xi5ynglpelo" path="res://Images/7.png" id="5_smcll"]
+[ext_resource type="Texture2D" uid="uid://uru2r8ydq2rr" path="res://Images/PreenchimentoIntegridade.jpg" id="6_4vbiv"]
+[ext_resource type="Texture2D" uid="uid://00a7vvl45yxh" path="res://Images/4.png" id="6_ryf15"]
+[ext_resource type="Texture2D" uid="uid://b4g25k27sirie" path="res://Images/5.png" id="7_mmixe"]
+[ext_resource type="Texture2D" uid="uid://bgre52rf6mri4" path="res://Images/6.png" id="8_ryf15"]
 
 [node name="UI" type="Control" unique_id=1653457860]
 layout_mode = 3
@@ -13,22 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fyqef")
-
-[node name="LabelVida" type="Label" parent="." unique_id=290244224]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 13.0
-offset_right = 70.0
-offset_bottom = 36.0
-text = "VIDA: 5"
-
-[node name="LabelIntegridade" type="Label" parent="." unique_id=1977321526]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 44.0
-offset_right = 156.0
-offset_bottom = 67.0
-text = "INTEGRIDADE: 100"
+duracao_icone_hit = 1.0
 
 [node name="HitImg1" type="TextureRect" parent="." unique_id=1566651280]
 layout_mode = 0
@@ -56,3 +48,74 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("4_m78vo")
 expand_mode = 1
+
+[node name="PreenchimentoVida" type="TextureProgressBar" parent="." unique_id=2100907467]
+layout_mode = 0
+offset_left = 444.0
+offset_top = 19.0
+offset_right = 482.56204
+offset_bottom = 51.0
+scale = Vector2(16.2, 3.545)
+max_value = 10.0
+value = 10.0
+texture_progress = ExtResource("5_g0wmg")
+
+[node name="PreenchimentoIntegridade" type="TextureProgressBar" parent="." unique_id=1577127822]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 145.0
+offset_right = 406.0
+offset_bottom = 177.0
+scale = Vector2(10.73, 2.345)
+max_value = 50.0
+step = 5.0
+value = 50.0
+texture_progress = ExtResource("6_4vbiv")
+
+[node name="BarraVidaImg" type="TextureRect" parent="." unique_id=1933666001]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("5_smcll")
+
+[node name="LabelVida" type="Label" parent="BarraVidaImg" unique_id=290244224]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = 13.0
+offset_right = 70.0
+offset_bottom = 36.0
+text = "VIDA: 5"
+
+[node name="BarraIntegridadeImg" type="TextureRect" parent="." unique_id=1972637920]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("5_mmixe")
+
+[node name="LabelIntegridade" type="Label" parent="BarraIntegridadeImg" unique_id=1977321526]
+visible = false
+layout_mode = 0
+offset_left = 14.0
+offset_top = 44.0
+offset_right = 156.0
+offset_bottom = 67.0
+text = "INTEGRIDADE: 100"
+
+[node name="PlayerNormal" type="TextureRect" parent="." unique_id=1931330311]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("6_ryf15")
+
+[node name="PlayerHit" type="TextureRect" parent="." unique_id=1176789284]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("7_mmixe")
+
+[node name="PlayerBaixo" type="TextureRect" parent="." unique_id=1377677076]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("8_ryf15")

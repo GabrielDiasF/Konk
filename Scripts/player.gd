@@ -206,6 +206,15 @@ func _atualizar_ui_vida() -> void:
 			if cena_atual.ui_node.has_method("atualizar_vidas"):
 				cena_atual.ui_node.atualizar_vidas(health)
 
+func _notificar_ui_hit() -> void:
+	if not is_inside_tree():
+		return
+	var tree := get_tree()
+	var cena_atual := tree.current_scene if tree else null
+	if cena_atual and "ui_node" in cena_atual and cena_atual.ui_node:
+		if cena_atual.ui_node.has_method("notificar_hit_player"):
+			cena_atual.ui_node.notificar_hit_player()
+
 func take_damage(amount: int) -> void:
 	if _morto:
 		return
@@ -213,6 +222,7 @@ func take_damage(amount: int) -> void:
 	health = max(0, health - amount)
 	print("Player levou dano! Vida restante: ", health)
 	_atualizar_ui_vida()
+	_notificar_ui_hit()
 	
 	# Dispara o tremor na câmara atual do jogo
 	tremer_cam(0.2, 0.25)

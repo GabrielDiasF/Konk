@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfquflusqfki8"]
 
-[ext_resource type="Script" uid="uid://cs8bw23nyj118" path="res://creditos.gd" id="1_ykkye"]
+[ext_resource type="Script" uid="uid://cs8bw23nyj118" path="res://Scripts/creditos.gd" id="1_ykkye"]
 [ext_resource type="Texture2D" uid="uid://42parqxso8s1" path="res://Images/Creditos.png" id="2_ompal"]
 
 [node name="Creditos" type="Control" unique_id=512416864]
