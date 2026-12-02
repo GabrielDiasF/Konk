@@ -1,12 +1,49 @@
-[gd_scene format=3 uid="uid://cbr56srxy84l"]
+[gd_scene format=4 uid="uid://cbr56srxy84l"]
 
 [ext_resource type="Script" uid="uid://b0qhf8vcva0dy" path="res://Scripts/wall.gd" id="1_d155t"]
+[ext_resource type="Texture2D" uid="uid://c7kp3tmr3wnxx" path="res://Modelos/parede_Texto do seu parágrafo (1).png" id="2_yjehn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ykh0f"]
-size = Vector3(1, 16, 5)
+size = Vector3(1, 19.444336, 5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_qmg03"]
-size = Vector3(1, 16, 3)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kn0bx"]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("2_yjehn")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_im6dm"]
+_surfaces = [{
+"aabb": AABB(-1.3000001, -9.900001, -2.5, 2.6000001, 19.800001, 5),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_j0ki0"]
+resource_name = "parede_Parede"
+_surfaces = [{
+"aabb": AABB(-1.3000001, -9.900001, -2.5, 2.6000001, 19.800001, 5),
+"attribute_data": PackedByteArray("/5//f//f/z//3/9//5//P8J3bMzIO74Ewne+BMg7bMz/X////5//v/+f////X/+//x//f/9f/z//X/9//x//P/9f/3//n/8//5//f/9f/z//X/+//5//f/+f/7//X/9/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_kn0bx"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA//8AAP///////wAA//8AAP///////////////wAA//8AgAAA/////wCA////////AIAAAAAA//8AgAAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP///3//v/9//7//f/+//3//v/9/////f////3////9///9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_im6dm")
 
 [node name="Wall" type="AnimatableBody3D" unique_id=1042523675]
 collision_layer = 4
@@ -16,9 +53,9 @@ script = ExtResource("1_d155t")
 health = 15
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1874903277]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -0.017469406)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.777832, -0.017469406)
 shape = SubResource("BoxShape3D_ykh0f")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=810569467]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
-mesh = SubResource("BoxMesh_qmg03")
+[node name="Parede" type="MeshInstance3D" parent="." unique_id=1584489536]
+transform = Transform3D(0.388, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9311085, 0)
+mesh = SubResource("ArrayMesh_j0ki0")
