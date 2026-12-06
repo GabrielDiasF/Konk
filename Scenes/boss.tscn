@@ -1,6 +1,9 @@
 [gd_scene format=4 uid="uid://c8xwg50hq35hv"]
 
 [ext_resource type="Script" uid="uid://cugqtvdj83j5o" path="res://Scripts/boss.gd" id="1_0154r"]
+[ext_resource type="AudioStream" uid="uid://dseelc6hew0no" path="res://sounds/Enemy_shot.wav" id="2_cxrok"]
+[ext_resource type="AudioStream" uid="uid://jg6lwnh8hono" path="res://sounds/BossDeath.wav" id="3_ukjjc"]
+[ext_resource type="AudioStream" uid="uid://cs64cln72qwt0" path="res://sounds/laser.wav" id="4_ukjjc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oq1yh"]
 
@@ -57,23 +60,23 @@ shape = SubResource("ConcavePolygonShape3D_xp2eo")
 
 [node name="RayCastCentroCima" type="RayCast3D" parent="." unique_id=2117514143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.19004, 7.9777813, 0)
-target_position = Vector3(-100, 0, 0)
+target_position = Vector3(-200, 0, 0)
 
 [node name="RayCastMeioCima" type="RayCast3D" parent="." unique_id=2123499910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.858513, 16.02816, 0)
-target_position = Vector3(-100, 0, 0)
+target_position = Vector3(-200, 0, 0)
 
 [node name="RayCastMeioBaixo" type="RayCast3D" parent="." unique_id=1701181282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.401587, -6.681569, 0)
-target_position = Vector3(-100, 0, 0)
+target_position = Vector3(-200, 0, 0)
 
 [node name="RayCastCentroBaixo" type="RayCast3D" parent="." unique_id=1180163674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.648512, -14.812068, 0)
-target_position = Vector3(-100, 0, 0)
+target_position = Vector3(-200, 0, 0)
 
 [node name="RayCastCentro" type="RayCast3D" parent="." unique_id=1077733036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.939528, 0.57594967, 0)
-target_position = Vector3(-100, 0, 0)
+target_position = Vector3(-200, 0, 0)
 
 [node name="Marker2Tiros" type="Marker3D" parent="." unique_id=977490855]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21.629421, 0.565732, 0)
@@ -95,3 +98,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.469395, -6.675971, 0)
 
 [node name="MarkerTiro4" type="Marker3D" parent="." unique_id=671675292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.159369, -14.889041, 0)
+
+[node name="SomTiro" type="AudioStreamPlayer" parent="." unique_id=41125964]
+stream = ExtResource("2_cxrok")
+
+[node name="SomMorte" type="AudioStreamPlayer" parent="." unique_id=673736522]
+stream = ExtResource("3_ukjjc")
+
+[node name="SomLaser" type="AudioStreamPlayer" parent="." unique_id=167525321]
+stream = ExtResource("4_ukjjc")

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://swn7l04cojqc"]
+
+[ext_resource type="Texture2D" uid="uid://o6c7j3u7ovpt" path="res://Images/12.png" id="1_hfiiu"]
+[ext_resource type="Script" uid="uid://dunqrod1owa1t" path="res://Scripts/cutscene_final.gd" id="1_u26fw"]
+[ext_resource type="Texture2D" uid="uid://d3fqedgamqgjy" path="res://Images/13.png" id="3_8o4kc"]
+[ext_resource type="Texture2D" uid="uid://c6kkklnmpmrtc" path="res://Images/14.png" id="4_lu4sd"]
+[ext_resource type="Texture2D" uid="uid://dodxka7gsakfq" path="res://Images/15.png" id="5_6qvc4"]
+[ext_resource type="Texture2D" uid="uid://dg5rhwpkardyj" path="res://Images/19.png" id="6_cl73t"]
+[ext_resource type="Texture2D" uid="uid://prfopcos342w" path="res://Images/16.png" id="7_cl73t"]
+[ext_resource type="Texture2D" uid="uid://c8cklg30dgorq" path="res://Images/17.png" id="8_8c4wp"]
+[ext_resource type="Texture2D" uid="uid://cmkwarg3g54uh" path="res://Images/18.png" id="9_o4ia4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qmg03"]
+font_size = 41
+
+[node name="CutsceneFinal" type="Control" unique_id=1516082743]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u26fw")
+sequencia_integridade_alta = Array[Texture2D]([ExtResource("1_hfiiu"), ExtResource("3_8o4kc"), ExtResource("4_lu4sd"), ExtResource("5_6qvc4"), ExtResource("6_cl73t")])
+sequencia_integridade_baixa = Array[Texture2D]([ExtResource("1_hfiiu"), ExtResource("3_8o4kc"), ExtResource("4_lu4sd"), ExtResource("7_cl73t"), ExtResource("8_8c4wp"), ExtResource("9_o4ia4")])
+
+[node name="ImagemSequencia" type="TextureRect" parent="." unique_id=1564250336]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_hfiiu")
+
+[node name="LabelAvancar" type="Label" parent="." unique_id=253908485]
+z_index = 35
+layout_mode = 0
+offset_right = 539.0
+offset_bottom = 117.0
+text = "Clique na tela para avançar
+"
+label_settings = SubResource("LabelSettings_qmg03")

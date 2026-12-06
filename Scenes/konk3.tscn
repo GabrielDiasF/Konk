@@ -143,6 +143,14 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0
 script = ExtResource("1_6sd6r")
 numero_fase_atual = 2
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1057811437]
+transform = Transform3D(-0.61102057, -0.65984243, -0.43733475, -0.6137212, 0.045912303, 0.7881867, -0.5000001, 0.75, -0.43301272, 7.1907624e-07, 16.450546, 0)
+shadow_enabled = true
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1994366058]
+transform = Transform3D(-0.8351477, -0.28525057, 0.47027725, 0.22919059, 0.5967681, 0.768986, -0.50000024, 0.75, -0.43301266, 7.1907624e-07, 16.450546, 0)
+shadow_enabled = true
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1303331872]
 environment = SubResource("Environment_gbvn6")
 
@@ -150,9 +158,10 @@ environment = SubResource("Environment_gbvn6")
 transform = Transform3D(-4.3711385e-08, 4.371139e-08, -1, 4.371139e-08, 1, 4.371139e-08, 1, -4.371139e-08, -4.371139e-08, -4.3494424e-08, 0.0049634576, 0)
 collision_mask = 254
 axis_lock_linear_x = true
+limit_left = -16.0
 limit_bottom = -16.0
 limit_top = 400.0
-fire_rate = 0.225
+fire_rate = 0.4
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1771785985]
 
@@ -165,7 +174,7 @@ transform = Transform3D(3.5527135e-15, 1, 8.742278e-08, -3.5527137e-15, -8.74227
 [node name="Timer" type="Timer" parent="." unique_id=301477700]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1514587343]
-transform = Transform3D(-2.524207e-07, -2.107909, 4.371139e-08, -1.2621031e-07, 9.2139636e-08, 1, -2.887355, 1.8427934e-07, -4.3711392e-08, 0.87191236, -3.2500892, 13.988602)
+transform = Transform3D(-4.1116024e-07, -3.0217524, 4.371139e-08, -2.0558006e-07, 1.32085e-07, 1, -4.703123, 2.641701e-07, -4.3711392e-08, 0.87191236, -3.2500892, 13.988602)
 texture = ExtResource("10_y3jmp")
 
 [node name="World" type="Node3D" parent="." unique_id=473631522]
@@ -183,6 +192,7 @@ mesh = SubResource("ArrayMesh_j0ki0")
 [node name="Walss" type="AnimatableBody3D" parent="World" unique_id=103034100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, -1.8512493e-29, 1, 0, 0, 0)
 collision_layer = 128
+collision_mask = 5
 sync_to_physics = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Walss" unique_id=117337716]
@@ -194,8 +204,11 @@ mesh = SubResource("ArrayMesh_yx4cq")
 surface_material_override/0 = SubResource("StandardMaterial3D_qmg03")
 
 [node name="Boss" parent="World" unique_id=1921452447 instance=ExtResource("6_uyvh6")]
-transform = Transform3D(1, -4.3711395e-08, -4.371138e-08, 4.3711395e-08, 1, 1.6420291e-15, 4.371138e-08, -3.552715e-15, 1, 0, 0, 0)
+transform = Transform3D(0.5, -2.1855698e-08, -2.1855692e-08, 2.1855698e-08, 0.5, 8.2101506e-16, 2.1855692e-08, -1.7763575e-15, 0.5, 2.0472412, 8.948791e-08, 3.911639e-15)
 collision_layer = 4
+collision_mask = 129
+cor_modo_raiva = Color(0.78739274, 0, 0.18944916, 1)
+limite_vertical_laser = 4.5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="World" unique_id=1958182944]
 root_node = NodePath("../Walss/BossRoom")

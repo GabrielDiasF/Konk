@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cq3x7h2cvx8k"]
 
 [ext_resource type="Script" uid="uid://bpnmw58gb8ba2" path="res://Scripts/bomb_enemy.gd" id="1_ol1e7"]
+[ext_resource type="AudioStream" uid="uid://876wrxflaco6" path="res://sounds/explosion.wav" id="2_l0ms8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uhhw6"]
 
@@ -66,3 +67,7 @@ shape = SubResource("SphereShape3D_qmg03")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaExplosao" unique_id=719924796]
 shape = SubResource("SphereShape3D_qmg03")
+
+[node name="SomExplosao" type="AudioStreamPlayer" parent="." unique_id=1457533969]
+stream = ExtResource("2_l0ms8")
+volume_db = -20.0

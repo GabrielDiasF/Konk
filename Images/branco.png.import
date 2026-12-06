@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7xi5ynglpelo"
-path="res://.godot/imported/7.png-fa907b36f1b9d94abeffb3876945b585.ctex"
+uid="uid://w6ruacpvsifj"
+path="res://.godot/imported/branco.png-22011614e409361637c2008743f8bf31.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Images/7.png"
-dest_files=["res://.godot/imported/7.png-fa907b36f1b9d94abeffb3876945b585.ctex"]
+source_file="res://Images/branco.png"
+dest_files=["res://.godot/imported/branco.png-22011614e409361637c2008743f8bf31.ctex"]
 
 [params]
 

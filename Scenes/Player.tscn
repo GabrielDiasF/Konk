@@ -1,6 +1,9 @@
 [gd_scene format=4 uid="uid://cpraai6lll4f7"]
 
 [ext_resource type="Script" uid="uid://cnm8n15cv0pgo" path="res://Scripts/player.gd" id="1_xhfnw"]
+[ext_resource type="AudioStream" uid="uid://b6d7yxpsyitcb" path="res://sounds/shoot.wav" id="2_kyqiw"]
+[ext_resource type="AudioStream" uid="uid://bxq66ytov2t41" path="res://sounds/Hit.wav" id="3_gntrk"]
+[ext_resource type="AudioStream" uid="uid://crqx2imxquwds" path="res://sounds/integridade.wav" id="4_dewec"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v7oki"]
 size = Vector3(1.7497559, 1, 1)
@@ -62,3 +65,15 @@ one_shot = true
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0, 0)
 mesh = SubResource("ArrayMesh_wppfj")
 surface_material_override/0 = SubResource("StandardMaterial3D_n85m8")
+
+[node name="SomTiro" type="AudioStreamPlayer" parent="." unique_id=657490050]
+stream = ExtResource("2_kyqiw")
+volume_db = -27.5
+
+[node name="SomHit" type="AudioStreamPlayer" parent="." unique_id=473320453]
+stream = ExtResource("3_gntrk")
+volume_db = -10.0
+
+[node name="SomIntegridade" type="AudioStreamPlayer" parent="." unique_id=1159402731]
+stream = ExtResource("4_dewec")
+volume_db = -10.0

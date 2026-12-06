@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://blla5bgcrjkho"]
 
 [ext_resource type="Script" uid="uid://be1o4v5nf1mvb" path="res://Scripts/lazer_enemy.gd" id="1_sx0jv"]
+[ext_resource type="AudioStream" uid="uid://cs64cln72qwt0" path="res://sounds/laser.wav" id="2_iof0o"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yi26e"]
 
@@ -56,3 +57,7 @@ shape = SubResource("BoxShape3D_ykh0f")
 
 [node name="PontoDeDisparo" type="Marker3D" parent="." unique_id=1978227285]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 1.0535262, 0)
+
+[node name="SomLaser" type="AudioStreamPlayer" parent="." unique_id=132172143]
+stream = ExtResource("2_iof0o")
+volume_db = -17.5

@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://1aamuodxof4f"]
 
 [ext_resource type="Script" uid="uid://8hdkgkecp8f7" path="res://Scripts/enemy.gd" id="1_7k104"]
+[ext_resource type="AudioStream" uid="uid://dseelc6hew0no" path="res://sounds/Enemy_shot.wav" id="2_1f0kj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oduel"]
 size = Vector3(1.8243408, 1, 1)
@@ -69,5 +70,9 @@ transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 1.31
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0, 0)
 mesh = SubResource("ArrayMesh_rdd8d")
 surface_material_override/0 = SubResource("StandardMaterial3D_rpqav")
+
+[node name="SomInimigo" type="AudioStreamPlayer" parent="." unique_id=1183970130]
+stream = ExtResource("2_1f0kj")
+volume_db = -17.5
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

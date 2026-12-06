@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0qhf8vcva0dy" path="res://Scripts/wall.gd" id="1_d155t"]
 [ext_resource type="Texture2D" uid="uid://c7kp3tmr3wnxx" path="res://Modelos/parede_Texto do seu parágrafo (1).png" id="2_yjehn"]
+[ext_resource type="AudioStream" uid="uid://j10flswva47u" path="res://sounds/wall_break.wav" id="3_m8ojb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ykh0f"]
 size = Vector3(1, 19.444336, 5)
@@ -59,3 +60,6 @@ shape = SubResource("BoxShape3D_ykh0f")
 [node name="Parede" type="MeshInstance3D" parent="." unique_id=1584489536]
 transform = Transform3D(0.388, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9311085, 0)
 mesh = SubResource("ArrayMesh_j0ki0")
+
+[node name="SomParede" type="AudioStreamPlayer" parent="." unique_id=573348844]
+stream = ExtResource("3_m8ojb")

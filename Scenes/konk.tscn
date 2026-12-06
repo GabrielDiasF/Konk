@@ -313,7 +313,7 @@ collision_mask = 254
 axis_lock_linear_x = true
 limit_bottom = -16.0
 limit_top = 4.0
-fire_rate = 0.225
+fire_rate = 0.4
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1771785985]
 
@@ -365,7 +365,7 @@ script = ExtResource("4_7fqeq")
 shape = SubResource("BoxShape3D_qmg03")
 
 [node name="circulo" parent="World" unique_id=231970655 instance=ExtResource("4_xxbdg")]
-transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, -38.522736, 9.041276, 0.001213364)
+transform = Transform3D(2.54, 0, 0, 0, 2.54, 0, 0, 0, 2.54, -38.522736, 9.041276, 0.001213364)
 
 [node name="AnimationCirculo" type="AnimationPlayer" parent="World/circulo" unique_id=864767216]
 libraries/ = SubResource("AnimationLibrary_3jn6m")
@@ -384,21 +384,21 @@ transform = Transform3D(2.5820071e-15, -5.9069453e-08, -1.3513513, -1.128633e-22
 transform = Transform3D(2.582007e-15, 1.7720832e-07, 1.3513513, 1.1286323e-22, 1.3513513, -1.7720832e-07, -1.3513513, 3.3858935e-22, 2.582007e-15, 239.05261, 2.1711173, 3.8631507e-07)
 
 [node name="circulo2" parent="World" unique_id=1785113243 instance=ExtResource("4_xxbdg")]
-transform = Transform3D(1.75, -3.059797e-07, 0, 3.059797e-07, 1.75, 0, 0, 0, 1.75, 156.23096, 9.0412855, 0.001213364)
+transform = Transform3D(2.54, -4.441077e-07, 0, 4.441077e-07, 2.54, 0, 0, 0, 2.54, 156.23096, 9.0412855, 0.001213364)
 
 [node name="AnimationCirculo2" type="AnimationPlayer" parent="World/circulo2" unique_id=1684977297]
 libraries/ = SubResource("AnimationLibrary_on2c3")
 autoplay = &"new_animation"
 
 [node name="circulo3" parent="World" unique_id=1357204176 instance=ExtResource("4_xxbdg")]
-transform = Transform3D(1.75, -3.059797e-07, 0, 3.059797e-07, 1.75, 0, 0, 0, 1.75, 313.3272, 9.041293, 0.001213364)
+transform = Transform3D(2.54, -4.441077e-07, 0, 4.441077e-07, 2.54, 0, 0, 0, 2.54, 313.3272, 9.041293, 0.001213364)
 
 [node name="AnimationCirculo3" type="AnimationPlayer" parent="World/circulo3" unique_id=69988021]
 libraries/ = SubResource("AnimationLibrary_kiwkd")
 autoplay = &"new_animation_2"
 
 [node name="circulo4" parent="World" unique_id=1020504283 instance=ExtResource("4_xxbdg")]
-transform = Transform3D(1.75, -3.059797e-07, 0, 3.059797e-07, 1.75, 0, 0, 0, 1.75, 636.59125, 9.041308, 0.001213364)
+transform = Transform3D(2.54, -4.441077e-07, 0, 4.441077e-07, 2.54, 0, 0, 0, 2.54, 636.59125, 9.041308, 0.001213364)
 
 [node name="AnimationCirculo4" type="AnimationPlayer" parent="World/circulo4" unique_id=421412261]
 libraries/ = SubResource("AnimationLibrary_ijaaw")
@@ -513,7 +513,7 @@ transform = Transform3D(-2.7027025, 3.5441673e-07, -1.181389e-07, -3.5441673e-07
 health = 5
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=716261488]
-transform = Transform3D(-3.2453003e-22, 1.5030383, 1.0637648e-07, -7.424382e-15, -1.3139979e-07, 1.2168051, 2.0897777, 5.3398647e-15, 2.3249318e-15, 0.038342606, -2.4902234, 9.834835)
+transform = Transform3D(-3.6237183e-22, 1.6719083, 1.0637648e-07, -8.290101e-15, -1.4616286e-07, 1.2168051, 2.333456, 5.9398113e-15, 2.3249318e-15, 0.038342606, -2.4902234, 9.834835)
 texture = ExtResource("10_f63vx")
 
 [connection signal="body_entered" from="World/AreaPassar" to="." method="_on_area_passar_body_entered"]

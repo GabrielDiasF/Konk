@@ -4,16 +4,23 @@ extends Area3D
 @export var atraso_explosao: float = 0.25
 @export var onda_choque_scene: PackedScene = preload("res://Scenes/explosao.tscn")
 
+@export_group("Audio da Explosao")
+@export var som_explosao_stream: AudioStream = preload("res://sounds/explosion.wav")
+@export var variacao_pitch_explosao: float = 0.06
+
 # Ajuste este ângulo no Inspector se o anel ainda ficar deitado ou de lado (ex: Vector3(0, 0, 90) ou Vector3(90, 0, 0))
 @export var rotacao_anel_graus: Vector3 = Vector3(0, 0, 90)
 
 @onready var area_deteccao: Area3D = $AreaDeteccao
+@onready var som_explosao: AudioStreamPlayer = get_node_or_null("SomExplosao")
 
 var ja_explodiu: bool = false
 
 func _ready() -> void:
 	if area_deteccao:
 		area_deteccao.body_entered.connect(_on_area_deteccao_body_entered)
+	if som_explosao and som_explosao.stream == null and som_explosao_stream != null:
+		som_explosao.stream = som_explosao_stream
 
 func _on_area_deteccao_body_entered(body: Node3D) -> void:
 	if ja_explodiu:
@@ -29,8 +36,39 @@ func _on_area_deteccao_body_entered(body: Node3D) -> void:
 		if is_inside_tree():
 			explodir()
 
+func _tocar_som_explosao() -> void:
+	if not is_inside_tree():
+		return
+
+	var pitch: float = 1.0
+	if variacao_pitch_explosao > 0.0:
+		pitch = randf_range(1.0 - variacao_pitch_explosao, 1.0 + variacao_pitch_explosao)
+
+	var pai_cena: Node = get_tree().current_scene if get_tree().current_scene else get_parent()
+
+	if som_explosao and is_instance_valid(som_explosao):
+		if som_explosao.stream == null and som_explosao_stream != null:
+			som_explosao.stream = som_explosao_stream
+		if som_explosao.stream != null:
+			if pai_cena and som_explosao.get_parent() == self:
+				som_explosao.reparent(pai_cena)
+			som_explosao.pitch_scale = pitch
+			som_explosao.play()
+			if not som_explosao.finished.is_connected(som_explosao.queue_free):
+				som_explosao.finished.connect(som_explosao.queue_free)
+			return
+
+	if som_explosao_stream != null and pai_cena:
+		var player_temp := AudioStreamPlayer.new()
+		player_temp.stream = som_explosao_stream
+		player_temp.pitch_scale = pitch
+		pai_cena.add_child(player_temp)
+		player_temp.play()
+		player_temp.finished.connect(player_temp.queue_free)
+
 func explodir() -> void:
 	print("DEBUG: Bomba detonou! Spawnando anel de onda de choque.")
+	_tocar_som_explosao()
 
 	if onda_choque_scene:
 		var onda = onda_choque_scene.instantiate()

@@ -13,7 +13,6 @@ const SPEED = 5.0
 @export var cooldown_dano_parede: float = 0.6
 
 @export_group("Inclinacao da Nave")
-## Opcional: arraste o nó visual/modelo da nave aqui para girar só o visual sem afetar colisão/muzzle. Se deixar vazio, gira o próprio nó.
 @export var visual_node: Node3D
 @export var angulo_inclinacao_graus: float = 30.0
 @export var velocidade_giro: float = 12.0
@@ -27,24 +26,80 @@ const SPEED = 5.0
 
 @export_group("Sistema de Tiro")
 @export var bullet_scene: PackedScene = preload("res://Scenes/bullet.tscn")
-@export var fire_rate: float = 0.15 
+@export var fire_rate: float = 0.15
+@export var som_tiro_stream: AudioStream = preload("res://sounds/shoot.wav")
+@export var variacao_pitch_tiro: float = 0.05
 var time_since_last_shot: float = 0.0
 
+@export_group("Audio do Player")
+@export var som_hit_stream: AudioStream = preload("res://sounds/Hit.wav")
+@export var variacao_pitch_hit: float = 0.04
+
+@export_group("Audio da Integridade")
+@export var som_integridade_stream: AudioStream = preload("res://sounds/integridade.wav")
+@export var variacao_pitch_integridade: float = 0.04
+
+@onready var som_integridade: AudioStreamPlayer = get_node_or_null("SomIntegridade")
+@onready var som_hit: AudioStreamPlayer = get_node_or_null("SomHit")
 @onready var muzzle: Node3D = $Muzzle
+@onready var som_tiro: AudioStreamPlayer = get_node_or_null("SomTiro")
 @onready var fixed_x: float = global_position.x
 
 var _tempo_sendo_esmagado: float = 0.0
 var _pode_tomar_dano_parede: bool = true
 var _morto: bool = false
 
+func _ready() -> void:
+	if som_tiro and som_tiro.stream == null and som_tiro_stream != null:
+		som_tiro.stream = som_tiro_stream
+	if som_hit and som_hit.stream == null and som_hit_stream != null:
+		som_hit.stream = som_hit_stream
+	if som_integridade and som_integridade.stream == null and som_integridade_stream != null:
+		som_integridade.stream = som_integridade_stream
+
+func _obter_ui_node() -> Node:
+	if not is_inside_tree():
+		return null
+
+	var tree := get_tree()
+	var cena_atual := tree.current_scene if tree else null
+	if cena_atual:
+		if "ui_node" in cena_atual and cena_atual.ui_node and is_instance_valid(cena_atual.ui_node):
+			return cena_atual.ui_node
+
+		var ui_encontrada := cena_atual.find_child("UI", true, false)
+		if ui_encontrada and is_instance_valid(ui_encontrada):
+			return ui_encontrada
+
+	return null
+
+func _obter_movimento_mobile() -> Vector2:
+	var ui := _obter_ui_node()
+	if ui and "movimento_mobile" in ui:
+		var val = ui.get("movimento_mobile")
+		if typeof(val) == TYPE_VECTOR2:
+			return val
+	return Vector2.ZERO
+
+func _obter_atirando_mobile() -> bool:
+	var ui := _obter_ui_node()
+	if ui and "atirando_mobile" in ui:
+		return bool(ui.get("atirando_mobile"))
+	return false
+
 func _physics_process(delta: float) -> void:
 	if _morto or not is_inside_tree():
 		return
 
-	var dir_z = Input.get_axis("ui_left", "ui_right")
-	var dir_y = Input.get_axis("ui_down", "ui_up")
+	var dir_z: float = Input.get_axis("ui_left", "ui_right")
+	var dir_y: float = Input.get_axis("ui_down", "ui_up")
 
-	if dir_z != 0 or dir_y != 0:
+	var joy_vec: Vector2 = _obter_movimento_mobile()
+	if joy_vec.length_squared() > 0.0001:
+		dir_z = clampf(dir_z + joy_vec.x, -1.0, 1.0)
+		dir_y = clampf(dir_y - joy_vec.y, -1.0, 1.0)
+
+	if absf(dir_z) > 0.001 or absf(dir_y) > 0.001:
 		velocity.z = dir_z * SPEED
 		velocity.y = dir_y * SPEED
 	else:
@@ -77,7 +132,8 @@ func _physics_process(delta: float) -> void:
 	restrict_to_camera_view()
 
 	time_since_last_shot += delta
-	if Input.is_action_pressed("ui_accept") and time_since_last_shot >= fire_rate:
+	var quer_atirar: bool = Input.is_action_pressed("ui_accept") or _obter_atirando_mobile()
+	if quer_atirar and time_since_last_shot >= fire_rate:
 		fire()
 		time_since_last_shot = 0.0
 
@@ -184,6 +240,30 @@ func restrict_to_camera_view():
 		global_position.y = clamp(global_position.y, cam_pos.y + limit_bottom, cam_pos.y + limit_top)
 		global_position.x = fixed_x
 
+func _tocar_som_tiro() -> void:
+	if not is_inside_tree():
+		return
+
+	var pitch: float = 1.0
+	if variacao_pitch_tiro > 0.0:
+		pitch = randf_range(1.0 - variacao_pitch_tiro, 1.0 + variacao_pitch_tiro)
+
+	if som_tiro and is_instance_valid(som_tiro):
+		if som_tiro.stream == null and som_tiro_stream != null:
+			som_tiro.stream = som_tiro_stream
+		if som_tiro.stream != null:
+			som_tiro.pitch_scale = pitch
+			som_tiro.play()
+			return
+
+	if som_tiro_stream != null:
+		var player_temp := AudioStreamPlayer.new()
+		player_temp.stream = som_tiro_stream
+		player_temp.pitch_scale = pitch
+		add_child(player_temp)
+		player_temp.play()
+		player_temp.finished.connect(player_temp.queue_free)
+
 func fire():
 	if _morto or not is_inside_tree() or not bullet_scene or not muzzle:
 		return
@@ -191,6 +271,7 @@ func fire():
 	var bullet = bullet_scene.instantiate()
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_transform = muzzle.global_transform
+	_tocar_som_tiro()
 
 # --- SISTEMA DE DANO E TREMOR DA CÂMARA ---
 
@@ -215,18 +296,66 @@ func _notificar_ui_hit() -> void:
 		if cena_atual.ui_node.has_method("notificar_hit_player"):
 			cena_atual.ui_node.notificar_hit_player()
 
+func _tocar_som_hit() -> void:
+	if not is_inside_tree():
+		return
+
+	var pitch: float = 1.0
+	if variacao_pitch_hit > 0.0:
+		pitch = randf_range(1.0 - variacao_pitch_hit, 1.0 + variacao_pitch_hit)
+
+	if som_hit and is_instance_valid(som_hit):
+		if som_hit.stream == null and som_hit_stream != null:
+			som_hit.stream = som_hit_stream
+		if som_hit.stream != null:
+			som_hit.pitch_scale = pitch
+			som_hit.play()
+			return
+
+	if som_hit_stream != null:
+		var player_temp := AudioStreamPlayer.new()
+		player_temp.stream = som_hit_stream
+		player_temp.pitch_scale = pitch
+		add_child(player_temp)
+		player_temp.play()
+		player_temp.finished.connect(player_temp.queue_free)
+
+func tocar_som_integridade() -> void:
+	if not is_inside_tree():
+		return
+
+	var pitch: float = 1.0
+	if variacao_pitch_integridade > 0.0:
+		pitch = randf_range(1.0 - variacao_pitch_integridade, 1.0 + variacao_pitch_integridade)
+
+	if som_integridade and is_instance_valid(som_integridade):
+		if som_integridade.stream == null and som_integridade_stream != null:
+			som_integridade.stream = som_integridade_stream
+		if som_integridade.stream != null:
+			som_integridade.pitch_scale = pitch
+			som_integridade.play()
+			return
+
+	if som_integridade_stream != null:
+		var player_temp := AudioStreamPlayer.new()
+		player_temp.stream = som_integridade_stream
+		player_temp.pitch_scale = pitch
+		add_child(player_temp)
+		player_temp.play()
+		player_temp.finished.connect(player_temp.queue_free)
+
 func take_damage(amount: int) -> void:
 	if _morto:
 		return
 
 	health = max(0, health - amount)
 	print("Player levou dano! Vida restante: ", health)
+	_tocar_som_hit()
 	_atualizar_ui_vida()
 	_notificar_ui_hit()
-	
-	# Dispara o tremor na câmara atual do jogo
+
 	tremer_cam(0.2, 0.25)
-	
+
 	if health <= 0:
 		die()
 
