@@ -21,6 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_u26fw")
+limite_integridade_bom = 20
 sequencia_integridade_alta = Array[Texture2D]([ExtResource("1_hfiiu"), ExtResource("3_8o4kc"), ExtResource("4_lu4sd"), ExtResource("5_6qvc4"), ExtResource("6_cl73t")])
 sequencia_integridade_baixa = Array[Texture2D]([ExtResource("1_hfiiu"), ExtResource("3_8o4kc"), ExtResource("4_lu4sd"), ExtResource("7_cl73t"), ExtResource("8_8c4wp"), ExtResource("9_o4ia4")])
 

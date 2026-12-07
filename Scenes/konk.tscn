@@ -358,7 +358,7 @@ transform = Transform3D(1, -8.742278e-08, 5.5577313e-15, 8.742278e-08, 1, -6.357
 shape = SubResource("ConcavePolygonShape3D_n0c4f")
 
 [node name="AreaPassar" type="Area3D" parent="World" unique_id=700932069]
-transform = Transform3D(-1.0927844e-06, 1.0927848e-06, 25, 25, -1.0927852e-06, 1.0927846e-06, 1.0927848e-06, 25, -1.0927852e-06, 812.2778, 9.424974, -1.351351)
+transform = Transform3D(-1.0927844e-06, 1.0927848e-06, 25, 25, -1.0927853e-06, 1.0927846e-06, 1.0927848e-06, 25, -1.0927853e-06, 743.82196, 9.424973, -1.351351)
 script = ExtResource("4_7fqeq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/AreaPassar" unique_id=2082159610]
